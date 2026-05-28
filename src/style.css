@@ -1,0 +1,174 @@
+/* ===== Tailwind 基础 ===== */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局样式 ===== */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(
+      135deg,
+      #0f1120 0%,
+      #1a1c2e 30%,
+      #2d1b36 60%,
+      #1a1c2e 100%
+    );
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 17, 32, 0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff6b2b, #e8889e);
+    border-radius: 3px;
+  }
+}
+
+/* ===== 工具类 ===== */
+@layer components {
+  /* 卡片悬停效果 */
+  .card-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow:
+      0 20px 40px rgba(255, 107, 43, 0.15),
+      0 0 60px rgba(232, 136, 158, 0.1);
+  }
+
+  /* 霓虹文字 */
+  .neon-text {
+    text-shadow:
+      0 0 10px rgba(255, 107, 43, 0.5),
+      0 0 30px rgba(255, 107, 43, 0.3),
+      0 0 60px rgba(232, 136, 158, 0.2);
+  }
+
+  /* 渐变边框 */
+  .gradient-border {
+    position: relative;
+    border-radius: 12px;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ff6b2b, #e8889e, #7c3aed);
+    z-index: -1;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* 颗粒纹理覆盖层 */
+  .grain-overlay::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+    animation: grain 0.5s steps(4) infinite;
+  }
+
+  /* 黑胶唱片动画 */
+  .vinyl-record {
+    position: relative;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #333, #111 60%, #000 100%);
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.5),
+      inset 0 0 30px rgba(0, 0, 0, 0.3);
+  }
+  .vinyl-record::after {
+    content: "";
+    position: absolute;
+    inset: 25%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ff6b2b, #e8889e, #7c3aed);
+    box-shadow: 0 0 20px rgba(255, 107, 43, 0.3);
+  }
+  .vinyl-record::before {
+    content: "";
+    position: absolute;
+    inset: 37%;
+    border-radius: 50%;
+    background: #111;
+    z-index: 1;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.8);
+  }
+
+  /* 唱片纹路（纯CSS） */
+  .vinyl-grooves {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow:
+      0 0 0 4px rgba(255, 255, 255, 0.02),
+      0 0 0 12px rgba(255, 255, 255, 0.015),
+      0 0 0 24px rgba(255, 255, 255, 0.01),
+      0 0 0 40px rgba(255, 255, 255, 0.008),
+      0 0 0 60px rgba(255, 255, 255, 0.005);
+  }
+}
+
+/* ===== 过渡动画 ===== */
+.page-enter-active {
+  transition: all 0.5s ease-out;
+}
+.page-leave-active {
+  transition: all 0.3s ease-in;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* ===== 响应式排版 ===== */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+/* ===== 页面背景装饰 ===== */
+.bg-deco-circle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(80px);
+  opacity: 0.15;
+}
